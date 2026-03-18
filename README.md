@@ -1,42 +1,177 @@
-### Ruby On Rails implementation of RealWorld app
+# 🚀 Dockerized Ruby on Rails Application
 
-This Rails app is part of the [RealWorld](https://github.com/gothinkster/realworld) project.
+This project demonstrates how to containerize a Ruby on Rails application using Docker.
+The application runs inside a Docker container and is accessible on `localhost:3000`.
 
-You might also check [Laravel version](https://github.com/alexeymezenin/laravel-realworld-example-app) of this app.
+---
 
-See how the exact same Medium.com clone (called [Conduit](https://demo.realworld.io)) is built using different [frontends](https://codebase.show/projects/realworld?category=frontend) and [backends](https://codebase.show/projects/realworld?category=backend). Yes, you can mix and match them, because **they all adhere to the same [API spec](https://gothinkster.github.io/realworld/docs/specs/backend-specs/introduction)**
+## 🧰 Prerequisites
 
-### How to run the API
+Make sure you have the following installed:
 
-Make sure you have Ruby and Rails installed on your computer.
+* Docker
+* Git
+* WSL / Linux / macOS
 
-Clone the repo and enter the project folder
+---
+
+## 📥 Clone the Repository
+
+```bash
+git clone https://github.com/harsht777/rails-docker-practice.git
+cd rails-docker-practice
+```
+
+---
+
+## 🐳 Build Docker Image
+
+```bash
+docker build -t rails-realworld .
+```
+
+---
+
+## ▶️ Run Docker Container
+
+```bash
+docker run -p 3000:3000 rails-realworld
+```
+
+---
+
+## 🔍 Check Running Containers
+
+```bash
+docker ps
+```
+
+---
+
+## 🛠 Run Database Migrations
+
+Open a new terminal and run:
+
+```bash
+docker exec -it <container_id> bash
+```
+
+Then inside the container:
+
+```bash
+rails db:migrate
+```
+
+---
+
+## 🌐 Access the Application
+
+Open your browser:
 
 ```
-git clone https://github.com/alexeymezenin/ruby-on-rails-realworld-example-app
-cd ruby-on-rails-realworld-example-app
+http://localhost:3000
 ```
 
-Install gems
+---
+
+## 🛑 Stop the Container
+
+```bash
+docker stop <container_id>
+```
+
+---
+
+## 🧹 Remove the Container (Optional)
+
+```bash
+docker rm <container_id>
+```
+
+---
+
+## 📁 Project Structure
 
 ```
-bundle install
+.
+├── Dockerfile
+├── Gemfile
+├── Gemfile.lock
+├── app/
+├── config/
+├── db/
+├── lib/
+├── public/
+└── README.md
 ```
 
-Execute migrations
+---
+
+## ⚠️ Common Issues & Fixes
+
+### ❌ Ruby Version Mismatch
+
+**Error:**
+
+```
+Your Ruby version is X, but Gemfile specifies Y
+```
+
+**Fix:**
+Update Dockerfile to match Ruby version in Gemfile.
+
+---
+
+### ❌ Pending Migration Error
+
+**Error:**
+
+```
+ActiveRecord::PendingMigrationError
+```
+
+**Fix:**
 
 ```
 rails db:migrate
 ```
 
-Run the web server
+---
 
-```
-rails server
-```
+## 🧠 What I Learned
 
-That's it. Now you can use the api, i.e.
+* Writing Dockerfile for Rails apps
+* Building Docker images
+* Running containers
+* Debugging container errors
+* Running database migrations inside containers
+* Using Git with Docker projects
 
-```
-http://127.0.0.1:3000/api/articles
-```
+---
+
+## 🛠 Tech Stack
+
+* Ruby on Rails
+* Docker
+* Git & GitHub
+* WSL (Ubuntu)
+
+---
+
+## 👨‍💻 Author
+
+**Harshit Saharan**
+
+---
+
+## ⭐ Acknowledgment
+
+This project is based on an open-source Rails application and is used for learning Docker and DevOps fundamentals.
+
+---
+
+## 🚀 Future Improvements
+
+* Add Docker Compose (Rails + PostgreSQL)
+* Deploy on AWS EC2
+* Add CI/CD pipeline (GitHub Actions)
